@@ -20,7 +20,7 @@ Dashboard internal pengurus OSBA (organisasi santri) untuk data santri, pelangga
 ## Cek & deploy
 - `npx tsc --noEmit` lalu `npm run build`. Dev: `npm run dev` (port 3000); halaman butuh login — pengguna login sendiri di panel browser.
 - Deploy: `vercel --prod --yes` dari folder ini, hanya setelah pengguna setuju. `.vercelignore` mencegah `.env*`, PDF, SQL, docs, dan `.claude` ikut terunggah — jaga file itu bila menambah file sensitif.
-- Proyek bukan repo git.
+- Git: repo privat https://github.com/osba26/osbabase (branch `main`). `.gitignore` sengaja ketat (env, PDF/ekspor data, .vercel, .claude); pindai rahasia sebelum commit. Push hanya bila pengguna minta.
 
 ## Keamanan (sudah diverifikasi Des 2026)
 - Service role key, `CRON_SECRET`, dan token OIDC tidak ada di bundle klien. Kunci publik ber-role `anon` dan membaca 0 baris di semua tabel.
