@@ -1,0 +1,41 @@
+# dependencies & build output
+/node_modules
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets & local env — NEVER commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.vercel
+
+# data exports & personal documents (reports contain student data)
+*.pdf
+*.csv
+*.xlsx
+*.xls
+*.docx
+*.doc
+*.dump
+*.zip
+*.bak
+/backup*
+/laporan*
+
+# local tools / OS / logs
+/.claude
+/.vscode
+/.idea
+.DS_Store
+npm-debug.log*
+*.log
+
+# supabase CLI cache
+/supabase/.temp

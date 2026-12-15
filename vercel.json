@@ -1,0 +1,11 @@
+{
+  "regions": [
+    "icn1"
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/health-check",
+      "schedule": "27 0 * * *"
+    }
+  ]
+}

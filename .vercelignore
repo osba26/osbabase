@@ -1,0 +1,45 @@
+# Hanya kode yang dibutuhkan untuk build yang boleh terunggah ke Vercel.
+# Variabel rahasia (Supabase, CRON_SECRET, dll.) diisi di dashboard Vercel →
+# Settings → Environment Variables, BUKAN lewat berkas.
+
+# Rahasia & kredensial
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Data pribadi / ekspor: laporan, cadangan, spreadsheet, dump database
+*.pdf
+!src/lib/pdf/**
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.csv
+*.sql
+*.dump
+*.zip
+*.bak
+/backup*
+/laporan*
+
+# Dokumentasi, migrasi, dan berkas lokal yang tidak dipakai saat build
+/docs
+/supabase
+/README.md
+/CLAUDE.md
+/.env.example
+/.claude
+/.vscode
+/.idea
+.DS_Store
+*.log
+*.tsbuildinfo
+
+# Hasil build & dependensi (dibangun ulang oleh Vercel)
+/node_modules
+/.next
+/out

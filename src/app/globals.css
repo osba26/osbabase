@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+ * Token warna. Semua komponen memakai variabel ini (lewat
+ * `hsl(var(--x))` atau kelas Tailwind `bg-card`, `text-primary`, dst),
+ * jadi mode malam cukup mengganti nilainya di `.dark`.
+ *
+ *   Terang  → krem Merino (#F5EEDD) sebagai warna utama + kartu putih,
+ *              biru lembut (#8FBBD9) sebagai warna sekunder/aksen
+ *   Gelap   → hampir hitam + kartu arang + hijau lime
+ *
+ * Kontras teks sudah dicek ≥ 4.5:1 (WCAG AA) untuk teks biasa di atas
+ * kartu maupun latar, termasuk teks redup (muted-foreground).
+ * ------------------------------------------------------------------ */
+@layer base {
+  :root {
+    /* Warna utama halaman: krem Merino #F5EEDD (hsl 43 55% 91%). */
+    --background: 43 55% 91%;
+    --foreground: 205 32% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 205 32% 13%;
+
+    /* Warna sekunder: biru #8FBBD9. `--primary` memakai biru yang sama
+       tapi lebih pekat supaya teks putih di atasnya tetap lolos WCAG AA
+       (5.0:1); nuansa aslinya dipakai di `--secondary`, aksen, dan grafik. */
+    --primary: 204 45% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 204 49% 71%;
+    --secondary-foreground: 205 45% 17%;
+    --muted: 43 45% 95%;
+    --muted-foreground: 205 12% 38%;
+    --accent: 204 52% 90%;
+    --accent-foreground: 204 50% 24%;
+    --destructive: 0 70% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 43 30% 85%;
+    --input: 43 26% 80%;
+    --ring: 204 49% 55%;
+    --radius: 1.25rem;
+
+    /* Palet grafik (dibaca komponen chart lewat use-theme-colors) */
+    --chart-1: 204 49% 58%;
+    --chart-2: 8 65% 58%;
+    --chart-3: 204 45% 33%;
+    --chart-4: 38 72% 52%;
+    --chart-5: 268 38% 62%;
+
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 120 4% 5%;
+    --foreground: 120 8% 95%;
+    --card: 120 4% 9.5%;
+    --card-foreground: 120 8% 95%;
+    --primary: 84 86% 62%;
+    --primary-foreground: 120 10% 6%;
+    --secondary: 84 40% 28%;
+    --secondary-foreground: 84 86% 82%;
+    --muted: 120 4% 14%;
+    --muted-foreground: 125 4% 62%;
+    --accent: 84 40% 15%;
+    --accent-foreground: 84 86% 70%;
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 120 4% 16%;
+    --input: 120 4% 21%;
+    --ring: 84 86% 62%;
+
+    --chart-1: 84 86% 62%;
+    --chart-2: 0 80% 65%;
+    --chart-3: 205 90% 65%;
+    --chart-4: 42 95% 60%;
+    --chart-5: 268 80% 72%;
+
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  /* Pengaman "tulisan tidak keluar dari kotak": kata yang terlalu panjang
+     (nama, email, kode) dipatahkan hanya bila memang tidak muat, tanpa
+     mengubah lebar minimum kolom tabel seperti `overflow-wrap:anywhere`. */
+  main {
+    overflow-wrap: break-word;
+  }
+
+  /* Angka sejajar rapi di kartu statistik & tabel */
+  table,
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Mode malam untuk warna status yang ditulis langsung di halaman
+ * (bg-green-100 text-green-700, dst). Warna pastel terang itu
+ * menyilaukan di latar gelap, jadi di sini diganti versi transparan
+ * yang tetap bisa dibedakan. Satu tempat, tidak perlu menambah kelas
+ * `dark:` di puluhan badge.
+ * ------------------------------------------------------------------ */
+.dark .bg-green-50 { background-color: rgb(34 197 94 / 0.1); }
+.dark .bg-green-100 { background-color: rgb(34 197 94 / 0.16); }
+.dark .bg-red-50 { background-color: rgb(239 68 68 / 0.1); }
+.dark .bg-red-100 { background-color: rgb(239 68 68 / 0.16); }
+.dark .bg-yellow-50 { background-color: rgb(234 179 8 / 0.1); }
+.dark .bg-yellow-100 { background-color: rgb(234 179 8 / 0.16); }
+.dark .bg-blue-50 { background-color: rgb(59 130 246 / 0.1); }
+.dark .bg-blue-100 { background-color: rgb(59 130 246 / 0.16); }
+.dark .bg-gray-100 { background-color: rgb(255 255 255 / 0.08); }
+.dark .bg-gray-200 { background-color: rgb(255 255 255 / 0.12); }
+
+.dark .text-green-600 { color: rgb(74 222 128); }
+.dark .text-green-700 { color: rgb(134 239 172); }
+.dark .text-green-900 { color: rgb(187 247 208); }
+.dark .text-red-500,
+.dark .text-red-600 { color: rgb(248 113 113); }
+.dark .text-red-700 { color: rgb(252 165 165); }
+.dark .text-red-900 { color: rgb(254 202 202); }
+.dark .text-yellow-600,
+.dark .text-yellow-700 { color: rgb(253 224 71); }
+.dark .text-blue-600,
+.dark .text-blue-700 { color: rgb(147 197 253); }
+.dark .text-gray-600 { color: rgb(209 213 219); }
+
+.dark .border-red-200,
+.dark .border-red-300 { border-color: rgb(239 68 68 / 0.35); }
+.dark .border-green-200 { border-color: rgb(34 197 94 / 0.35); }
+.dark .border-yellow-200 { border-color: rgb(234 179 8 / 0.35); }
+
+/* ------------------------------------------------------------------
+ * Grafik (Recharts) mengikuti tema. Recharts menulis warna bawaan
+ * (grid abu, tooltip putih, pemisah irisan pie putih) sebagai atribut
+ * SVG; properti CSS di bawah menimpanya.
+ * ------------------------------------------------------------------ */
+.recharts-cartesian-grid line {
+  stroke: hsl(var(--border));
+}
+.recharts-cartesian-axis-line,
+.recharts-cartesian-axis-tick-line {
+  stroke: hsl(var(--border));
+}
+.recharts-cartesian-axis-tick-value,
+.recharts-text {
+  fill: hsl(var(--muted-foreground));
+}
+.recharts-tooltip-cursor {
+  fill: hsl(var(--muted));
+}
+.recharts-default-tooltip {
+  background-color: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+.recharts-tooltip-label {
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+.recharts-pie-sector path,
+.recharts-sector {
+  stroke: hsl(var(--card));
+}
+.recharts-legend-item-text {
+  font-size: 12px;
+}
+
+/* ------------------------------------------------------------------
+ * Polish layer: ringan (CSS murni, tanpa library JS) supaya terasa
+ * dinamis & profesional tanpa membebani bundle atau waktu render.
+ * ------------------------------------------------------------------ */
+@layer utilities {
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Sengaja pendek (160ms): animasi masuk halaman harus terasa sebagai
+     kehalusan, bukan sebagai penundaan sebelum konten bisa dibaca. */
+  /* fill-mode `backwards`, bukan `both`: dengan `both` nilai akhir
+     `transform: translateY(0)` tetap menempel setelah animasi, dan elemen
+     ber-transform menjadi acuan posisi bagi semua elemen `position: fixed`
+     di dalam halaman — panel/dialog "fixed" jadi ikut tergulir bersama
+     halaman, bukan menempel di layar. */
+  .page-enter {
+    animation: page-in 160ms ease-out backwards;
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .pop-in {
+    animation: pop-in 220ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .pop-in {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Transisi warna saat ganti tema — hanya warna, supaya tidak memicu
+   animasi layout. Dimatikan saat halaman pertama dimuat (lihat skrip
+   tema di layout.tsx) agar tidak berkedip. */
+html.theme-ready body,
+html.theme-ready .bg-card,
+html.theme-ready aside,
+html.theme-ready header {
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+/* Baris tabel: highlight halus saat hover, di seluruh halaman sekaligus. */
+main table tbody tr {
+  transition: background-color 150ms ease-out;
+}
+main table tbody tr:hover {
+  background-color: hsl(var(--muted) / 0.7);
+}
+
+/* Scrollbar tipis & halus (Chromium). */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
